@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Shield, RefreshCw, CheckCircle, AlertCircle } from 'lucide-react';
 import { verifyOTP, generateOTP, storeOTP } from '../utils/otpService';
-import { sendOTPEmail } from '../utils/emailService';
 
 function OTPVerification({ email, onVerify, onCancel, type = 'verification' }) {
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
@@ -84,7 +83,7 @@ function OTPVerification({ email, onVerify, onCancel, type = 'verification' }) {
     try {
       const newOtp = generateOTP();
       storeOTP(email, newOtp);
-      await sendOTPEmail(email, newOtp, type);
+      alert(`Your new OTP: ${newOtp}`);
       
       setMessage({ type: 'success', text: 'New OTP sent to your email!' });
       setTimeLeft(600);

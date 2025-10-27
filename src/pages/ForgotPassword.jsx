@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { KeyRound, Mail, Eye, EyeOff, ArrowLeft, CheckCircle, AlertCircle } from 'lucide-react';
 import { findUserByEmail, updateUserPassword } from '../utils/userStorage';
 import { generateOTP, storeOTP } from '../utils/otpService';
-import { sendOTPEmail } from '../utils/emailService';
 import OTPVerification from '../components/OTPVerification';
 
 function ForgotPassword({ onBack }) {
@@ -33,9 +32,9 @@ function ForgotPassword({ onBack }) {
 
       const otp = generateOTP();
       storeOTP(email, otp);
-      await sendOTPEmail(email, otp, 'reset');
+      alert(`Your password reset OTP: ${otp}`);
       
-      setMessage({ type: 'success', text: 'Password reset code sent to your email!' });
+      setMessage({ type: 'success', text: 'Password reset code displayed above!' });
       setTimeout(() => setStep('otp'), 1500);
     } catch (error) {
       setMessage({ type: 'error', text: 'Failed to send reset code. Please try again.' });

@@ -6,44 +6,18 @@ function WeatherWidget() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchWeather = async () => {
-      try {
-        // Replace 'YOUR_API_KEY' with actual OpenWeatherMap API key
-        const API_KEY = 'demo_key'; // Use your actual API key
-        const response = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?q=London&appid=${API_KEY}&units=metric`
-        );
-        
-        if (response.ok) {
-          const data = await response.json();
-          setWeather({
-            location: data.name,
-            temperature: Math.round(data.main.temp),
-            condition: data.weather[0].main.toLowerCase(),
-            humidity: data.main.humidity
-          });
-        } else {
-          // Fallback to mock data if API fails
-          setWeather({
-            location: 'Demo City',
-            temperature: 22,
-            condition: 'sunny',
-            humidity: 65
-          });
-        }
-      } catch (error) {
-        // Fallback to mock data on error
-        setWeather({
-          location: 'Demo City',
-          temperature: 22,
-          condition: 'sunny',
-          humidity: 65
-        });
-      }
-      setLoading(false);
+    // Mock weather data
+    const mockWeather = {
+      location: 'Demo City',
+      temperature: 22,
+      condition: 'sunny',
+      humidity: 65
     };
     
-    fetchWeather();
+    setTimeout(() => {
+      setWeather(mockWeather);
+      setLoading(false);
+    }, 1000);
   }, []);
 
   const getWeatherIcon = (condition) => {

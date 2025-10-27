@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Brain, Mail, Lock, Eye, EyeOff, CheckCircle, AlertCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { sendRegistrationEmail, sendLoginEmail } from '../utils/emailService';
+
 import { saveUser, findUserByEmail, validateUser } from '../utils/userStorage';
 import ForgotPassword from './ForgotPassword';
 
@@ -34,8 +34,7 @@ function Login() {
           return;
         }
         
-        // Send login notification email
-        await sendLoginEmail(formData.email);
+        // Login successful - no email notification
         
         // Login successful
         dispatch({ type: 'LOGIN', payload: validation.user });
@@ -55,8 +54,7 @@ function Login() {
           password: formData.password
         });
         
-        // Send admin notification
-        await sendRegistrationEmail(newUser);
+        // Registration successful - no email notification
         
         setMessage({ type: 'success', text: 'Registration successful! Please login with your credentials.' });
         setTimeout(() => {
